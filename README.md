@@ -53,6 +53,17 @@ When XIP is enabled in Quad mode and `XIP_CMD` is zero, the memory interface sel
 Quad I/O read command `0xEB` when `XIP_MODE[8]` is set. Clearing `XIP_MODE[8]`
 selects the simpler Quad Output read command `0x6B`.
 
+## Verification & Flash Model
+
+The verification suite contains a behavioral QSPI flash model (`uvm/tb/qspi_flash_model.sv`) wired to the DUT's external SPI pins to support full-system read transactions and XIP execution.
+
+* **Supported Read Commands:** Standard Read (`0x03`), Fast Read (`0x0B`), Dual Output (`0x3B`), Quad Output (`0x6B`), and Quad I/O (`0xEB`).
+* **Continuous-Read Mode:** Decodes mode byte `0xA0` to skip the 8-bit command opcode phase on subsequent accesses.
+* **Preload Methods:**
+  * **Default initialization:** Pattern `mem[i] = i[7:0] ^ 8'hA5`.
+  * **Module parameter:** Pass a hex file via `MEM_INIT_FILE` (`qspi_flash_model #(.MEM_INIT_FILE("image.hex"))`).
+  * **Dynamic task:** Call `u_flash.load_mem_file("image.hex")` or `u_flash.write_byte(addr, data)`.
+
 ## Repository Structure
 
 ```text

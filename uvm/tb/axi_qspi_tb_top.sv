@@ -11,6 +11,23 @@ module axi_qspi_tb_top;
 
   axi_qspi_axi_if qspi_if(.aclk(aclk));
 
+  // Flash Model & I/O Bus Hookup 
+  wire [3:0] w_flash_io;
+
+  assign w_flash_io[0] = qspi_if.qspi_io_oe[0] ? qspi_if.qspi_io_o[0] : 1'bz;
+  assign w_flash_io[1] = qspi_if.qspi_io_oe[1] ? qspi_if.qspi_io_o[1] : 1'bz;
+  assign w_flash_io[2] = qspi_if.qspi_io_oe[2] ? qspi_if.qspi_io_o[2] : 1'bz;
+  assign w_flash_io[3] = qspi_if.qspi_io_oe[3] ? qspi_if.qspi_io_o[3] : 1'bz;
+
+  assign qspi_if.qspi_io_i = w_flash_io;
+
+  qspi_flash_model #(
+    .MEM_SIZE_BYTES (16 * 1024 * 1024)
+  ) u_flash_model (
+    .sclk (qspi_if.qspi_sclk),
+    .cs_n (qspi_if.qspi_cs_n),
+    .io   (w_flash_io)
+  );
   axi_qspi_wrapper dut (
     .i_qspi_aclk       (aclk),
     .i_qspi_aresetn    (qspi_if.aresetn),

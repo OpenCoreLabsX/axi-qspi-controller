@@ -1,4 +1,4 @@
-VERILATOR_BIN ?= C:/msys64/usr/bin/perl C:/msys64/ucrt64/bin/verilator
+VERILATOR_BIN ?= verilator
 VERILATOR_FLAGS ?= --language 1800-2017
 VLOG_BIN ?= vlog
 VSIM_BIN ?= vsim

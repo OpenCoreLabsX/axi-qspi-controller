@@ -17,3 +17,4 @@ rtl/axi_qspi_wrapper.sv
 uvm/tb/axi_qspi_axi_if.sv
 uvm/tb/axi_qspi_uvm_pkg.sv
 uvm/tb/axi_qspi_tb_top.sv
+uvm/tb/qspi_flash_model.sv
